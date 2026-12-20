@@ -1,0 +1,34 @@
+{
+  "timezone": "Europe/Rome",
+  "posts": [
+    {
+      "id": "01-briancon",
+      "when": "2026-12-21T18:30",
+      "images": [
+        "photos/01_briancon.jpg"
+      ],
+      "caption": "21/6/2026. Briançon, corsetta mattutina di circa 6 km tra le montagne francesi, nel giorno del solstizio, il più lungo dell'anno 🏃‍♂️⛰️\nE voi, dove avete corso questa settimana?\n📍 Briançon, Francia\n\n#morningrun #trailrunning #mountainrunning #runningcommunity #briancon",
+      "status": "pending"
+    },
+    {
+      "id": "02-susa",
+      "when": "2026-12-23T18:30",
+      "images": [
+        "photos/02_susa.jpg"
+      ],
+      "caption": "27/6/2026. Valle di Susa in bici: 115 km e 600 m di dislivello positivo sotto il sole. Chilometri che fanno bene alle gambe e alla testa 🚴‍♂️☀️\nQual è il vostro giro preferito da queste parti?\n📍 Valle di Susa, Torino\n\n#cycling #cyclinglife #bikelife #ridewithme #piedmont",
+      "status": "pending"
+    },
+    {
+      "id": "03-nivolet-carosello",
+      "when": "2026-12-27T18:30",
+      "images": [
+        "photos/03a_nivolet_laghi.jpg",
+        "photos/03b_nivolet_gruppo.jpg",
+        "photos/03c_nivolet_valle.jpg"
+      ],
+      "caption": "4/7/2026. Nivolet, il resto della giornata: 137 km e 2.700 m di dislivello positivo in bici, con i laghi dall'alto e in ottima compagnia 🚴‍♂️⛰️\nScorri per vedere i laghi, il gruppo e la salita 👉 Chi di voi l'ha già fatta?\n📍 Colle del Nivolet, Piemonte\n\n#nivolet #cycling #cyclinglife #alps #mountainlovers",
+      "status": "pending"
+    }
+  ]
+}
