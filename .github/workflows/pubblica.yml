@@ -29,8 +29,11 @@ jobs:
         env:
           IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_GRAPH_BASE: https://graph.facebook.com
+          IG_API_VERSION: v26.0
         run: |
           if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.dry_run }}" = "true" ]; then
+            python3 scripts/publish.py --check-token
             python3 scripts/publish.py --dry-run --force-first
           else
             python3 scripts/publish.py
