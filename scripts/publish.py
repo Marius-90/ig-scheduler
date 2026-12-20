@@ -82,7 +82,7 @@ def check_url(url):
 class IG:
     def __init__(self, token, user_id, version):
         self.token = token
-        self.base = f"{os.environ.get('IG_GRAPH_BASE', 'https://graph.instagram.com')}/{version}"
+        self.base = f"{os.environ.get('IG_GRAPH_BASE') or 'https://graph.instagram.com'}/{version}"
         self.uid = user_id
 
     def _call(self, method, path, params):
@@ -100,6 +100,9 @@ class IG:
         except urllib.error.HTTPError as e:
             body = e.read().decode(errors="replace")
             raise RuntimeError(f"Instagram API {e.code} su {path}: {body}") from None
+
+    def whoami(self):
+        return self._call("GET", self.uid, {"fields": "id,username"})
 
     def container(self, **params):
         return self._call("POST", f"{self.uid}/media", params)["id"]
@@ -144,9 +147,22 @@ def main():
     ap.add_argument("--dry-run", action="store_true", help="non chiama Instagram, mostra cosa farebbe")
     ap.add_argument("--now", help="orologio simulato, ISO locale es. 2026-12-21T18:35 (per i test)")
     ap.add_argument("--skip-url-check", action="store_true")
+    ap.add_argument("--check-token", action="store_true",
+                    help="verifica token e ID account (nessuna pubblicazione) ed esce")
     ap.add_argument("--force-first", action="store_true",
                     help="solo con --dry-run: considera dovuto il primo post pending (prova end-to-end)")
     args = ap.parse_args()
+
+    if args.check_token:
+        try:
+            ig = IG(os.environ["IG_ACCESS_TOKEN"], os.environ.get("IG_USER_ID") or "me",
+                    os.environ.get("IG_API_VERSION") or "v23.0")
+            info = ig.whoami()
+            log(f"Token valido. Account: @{info.get('username')} (id {info.get('id')})")
+            return 0
+        except Exception as e:  # noqa: BLE001
+            log(f"Verifica token FALLITA: {e}")
+            return 1
 
     data = load()
     tz = ZoneInfo(data.get("timezone", "Europe/Rome"))
@@ -203,7 +219,7 @@ def main():
             for u in urls:
                 check_url(u)
         token = os.environ["IG_ACCESS_TOKEN"]
-        ig = IG(token, os.environ.get("IG_USER_ID", "me"), os.environ.get("IG_API_VERSION", "v23.0"))
+        ig = IG(token, os.environ.get("IG_USER_ID") or "me", os.environ.get("IG_API_VERSION") or "v23.0")
         media_id = publish_post(ig, post, urls)
         post["status"] = "published"
         post["published_at"] = datetime.now(tz).isoformat(timespec="seconds")
