@@ -2,9 +2,10 @@ name: Pubblica su Instagram
 
 on:
   schedule:
-    # ogni 20 minuti dalle 14:00 alle 20:40 UTC (15-22 ora italiana d'inverno, 16-23 d'estate).
+    # ogni 15 minuti, ai minuti :07 :22 :37 :52 (evita l'inizio dell'ora, quando GitHub e' piu' carico),
+    # dalle 14:00 alle 23:59 UTC (15-24 ora italiana d'inverno, 16-01 d'estate).
     # L'orario esatto di ogni post e' in posts.json (ora italiana); lo script pubblica solo i post "dovuti".
-    - cron: "*/20 14-20 * * *"
+    - cron: "7,22,37,52 14-23 * * *"
   workflow_dispatch:
     inputs:
       dry_run:
@@ -31,6 +32,7 @@ jobs:
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
           IG_GRAPH_BASE: https://graph.facebook.com
           IG_API_VERSION: v26.0
+          MAX_LATE_HOURS: "24"
         run: |
           if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.dry_run }}" = "true" ]; then
             python3 scripts/publish.py --check-token
